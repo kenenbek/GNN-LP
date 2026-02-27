@@ -86,14 +86,13 @@ n_Vars = varFeatures.shape[0]
 
 ## SET-UP TENSORFLOW
 tf.random.set_seed(seed)
-gpu_index = int(args.gpu)
-tf.config.set_soft_device_placement(True)
-gpus = tf.config.list_physical_devices('GPU')
-tf.config.set_visible_devices(gpus[gpu_index], 'GPU')
-tf.config.experimental.set_memory_growth(gpus[gpu_index], True)
+# gpu_index = int(args.gpu)
+# tf.config.set_soft_device_placement(True)
+# gpus = tf.config.list_physical_devices('GPU')
+# tf.config.set_visible_devices(gpus[gpu_index], 'GPU')
+# tf.config.experimental.set_memory_growth(gpus[gpu_index], True)
 
-with tf.device("GPU:"+str(gpu_index)):
-
+with tf.device("/CPU:0"):
 	### LOAD DATASET INTO GPU ###
 	varFeatures = tf.constant(varFeatures, dtype=tf.float32)
 	conFeatures = tf.constant(conFeatures, dtype=tf.float32)
